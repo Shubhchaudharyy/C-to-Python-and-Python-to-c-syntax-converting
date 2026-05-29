@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python ↔ C Code Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">{ }</span>
+        <div>
+          <h1>Python ↔ C Converter</h1>
+          <p class="subtitle">Translate snippets between Python and C</p>
+        </div>
+      </div>
+      <div class="direction-toggle" role="group" aria-label="Conversion direction">
+        <button type="button" class="dir-btn active" data-direction="python-to-c">
+          Python → C
+        </button>
+        <button type="button" class="dir-btn" data-direction="c-to-python">
+          C → Python
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <label for="source-code" id="input-label">Python source</label>
+          <button type="button" class="btn-ghost" id="load-example">Load example</button>
+        </div>
+        <textarea
+          id="source-code"
+          spellcheck="false"
+          placeholder="Paste your code here..."
+        ></textarea>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="convert-btn">
+          <span class="btn-icon">⇄</span>
+          Convert
+        </button>
+        <button type="button" class="btn-secondary" id="clear-btn">Clear</button>
+      </div>
+
+      <section class="panel output-panel">
+        <div class="panel-header">
+          <label for="output-code" id="output-label">C output</label>
+          <button type="button" class="btn-ghost" id="copy-btn" disabled>Copy</button>
+        </div>
+        <textarea
+          id="output-code"
+          readonly
+          spellcheck="false"
+          placeholder="Converted code will appear here..."
+        ></textarea>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <footer class="footer">
+      <p>Works with Live Server, <code>start.bat</code>, or <code>python backend/server.py</code> — same logic as <code>python.c</code>.</p>
+      <p class="status" id="server-status">Loading…</p>
+    </footer>
+  </div>
+
+  <script src="converter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
